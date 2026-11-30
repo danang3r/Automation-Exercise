@@ -35,11 +35,11 @@ export class MainPage {
 
     this.logo = page.locator("//img[@src='/static/images/home/logo.png']");
     this.header = page.locator("//div[@class='shop-menu pull-right']");
-    this.productsCategory = page.locator("//a[@href='/products']");
-    this.cartCategory = page.locator("(//a[@href='/view_cart'])[1]");
+    this.productsCategory = this.header.locator("a[href='/products']");
+    this.cartCategory = this.header.locator("a[href='/view_cart']");
     this.deleteAccountButton = page.getByText("Delete Account");
-    this.testCasesCategory = page.locator("//a[@href='/test_cases']");
-    this.contactUsCategory = page.locator("//a[@href='/contact_us']");
+    this.testCasesCategory = this.header.locator("a[href='/test_cases']");
+    this.contactUsCategory = this.header.locator("a[href='/contact_us']");
     this.sliderCarouselBlock = page.locator("//div[@id='slider-carousel']");
     this.categoryBlock = page.locator("//div[@class='panel-group category-products']");
     this.brandsBlock = page.locator("//div[@class='brands_products']");
@@ -49,7 +49,9 @@ export class MainPage {
     this.secondFeaturedItem = page.locator("(//div[@class='single-products'])[2]");
     this.firstItemAddToCartBtnFromOverlay = this.firstFeaturedItem.locator("a[data-product-id='1']").first();
     this.secondItemAddToCartBtnFromOverlay = this.secondFeaturedItem.locator("a[data-product-id='2']").first();
-    this.viewCartButtonModalWindow = page.locator("(//a[@href='/view_cart'])[2]");
+    this.viewCartButtonModalWindow = page
+      .locator('#cartModal')
+      .getByRole('link', { name: 'View Cart', exact: true });
     this.continueShoppingButton = page.getByText('Continue Shopping');
     this.recommendedItemCarousel = page.locator("//div[@class='recommended_items']");
     this.addToCartVisibleRecommendedItemsFromCarousel = page.locator("//div[@class='item active']//a[@class='btn btn-default add-to-cart']");
@@ -61,7 +63,9 @@ export class MainPage {
   }
 
   async open() {
-    await this.page.goto('/');
+    const response = await this.page.goto('/');
+    expect(response?.ok(), 'Homepage should return a successful response').toBe(true);
+    await expect(this.logo).toBeVisible();
   }
 
   async logoVisible() {

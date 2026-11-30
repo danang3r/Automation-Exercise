@@ -19,7 +19,8 @@ export default defineConfig({
   fullyParallel: true,
   forbidOnly: isCI,
   retries: isCI ? 2 : 0,
-  workers: isCI ? 2 : undefined,
+  // The shared demo site rejects excess concurrent traffic.
+  workers: isCI ? 1 : undefined,
 
   // Test reports
   reporter: [

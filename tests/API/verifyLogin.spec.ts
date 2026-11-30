@@ -14,6 +14,7 @@ test('POST verify login with valid details confirms the user exists', async ({ r
         country: 'United States', zipcode: '12345', state: 'State A', city: 'City A', mobile_number: '123-456-7890',
       },
     });
+    expect(createResponse.status()).toBe(200);
     expect(await createResponse.json()).toMatchObject({ responseCode: 201, message: 'User created!' });
     accountCreated = true;
 
@@ -24,6 +25,8 @@ test('POST verify login with valid details confirms the user exists', async ({ r
   } finally {
     if (accountCreated) {
       const deleteResponse = await request.delete('/api/deleteAccount', { form: { email, password } });
+      expect(deleteResponse.status()).toBe(200);
+      expect(deleteResponse.headers()['content-type']).toContain('application/json');
       expect(await deleteResponse.json()).toMatchObject({ responseCode: 200, message: 'Account deleted!' });
     }
   }
