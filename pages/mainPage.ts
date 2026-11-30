@@ -21,6 +21,7 @@ export class MainPage {
   readonly secondItemAddToCartBtnFromOverlay: Locator;
   readonly viewCartButtonModalWindow: Locator;
   readonly continueShoppingButton: Locator;
+  readonly productAddedMessage: Locator;
   readonly recommendedItemCarousel: Locator;
   readonly addToCartVisibleRecommendedItemsFromCarousel: Locator;
   readonly subscriptionField: Locator;
@@ -33,30 +34,37 @@ export class MainPage {
   constructor(page: Page) {
     this.page = page;
 
-    this.logo = page.locator("//img[@src='/static/images/home/logo.png']");
-    this.header = page.locator("//div[@class='shop-menu pull-right']");
-    this.productsCategory = this.header.locator("a[href='/products']");
-    this.cartCategory = this.header.locator("a[href='/view_cart']");
-    this.deleteAccountButton = page.getByText("Delete Account");
-    this.testCasesCategory = this.header.locator("a[href='/test_cases']");
-    this.contactUsCategory = this.header.locator("a[href='/contact_us']");
+    this.logo = page.getByRole('img', { name: 'Website for automation practice' });
+    this.header = page.getByRole('banner');
+    this.productsCategory = this.header.getByRole('link', { name: /Products/ });
+    this.cartCategory = this.header.getByRole('link', { name: /Cart$/ });
+    this.deleteAccountButton = page.getByRole('link', { name: /Delete Account$/ });
+    this.testCasesCategory = this.header.getByRole('link', { name: /Test Cases$/ });
+    this.contactUsCategory = this.header.getByRole('link', { name: /Contact us$/ });
     this.sliderCarouselBlock = page.locator("//div[@id='slider-carousel']");
     this.categoryBlock = page.locator("//div[@class='panel-group category-products']");
     this.brandsBlock = page.locator("//div[@class='brands_products']");
     this.featuredItems = page.locator("//div[@class='features_items']");
     this.firstFeaturedItem = page.locator("(//div[@class='single-products'])[1]");
-    this.viewfirstFeaturedItem = page.locator("a[href='/product_details/1']");
+    this.viewfirstFeaturedItem = page.getByRole('link', { name: /View Product$/ }).first();
     this.secondFeaturedItem = page.locator("(//div[@class='single-products'])[2]");
-    this.firstItemAddToCartBtnFromOverlay = this.firstFeaturedItem.locator("a[data-product-id='1']").first();
-    this.secondItemAddToCartBtnFromOverlay = this.secondFeaturedItem.locator("a[data-product-id='2']").first();
+    this.firstItemAddToCartBtnFromOverlay = this.firstFeaturedItem.locator("a[data-product-id='1']").last();
+    this.secondItemAddToCartBtnFromOverlay = this.secondFeaturedItem.locator("a[data-product-id='2']").last();
     this.viewCartButtonModalWindow = page
       .locator('#cartModal')
       .getByRole('link', { name: 'View Cart', exact: true });
-    this.continueShoppingButton = page.getByText('Continue Shopping');
+    this.continueShoppingButton = page
+      .locator('#cartModal')
+      .getByRole('button', { name: 'Continue Shopping', exact: true });
+    this.productAddedMessage = page
+      .locator('#cartModal')
+      .getByText('Your product has been added to cart.', { exact: true });
     this.recommendedItemCarousel = page.locator("//div[@class='recommended_items']");
-    this.addToCartVisibleRecommendedItemsFromCarousel = page.locator("//div[@class='item active']//a[@class='btn btn-default add-to-cart']");
-    this.subscriptionField = page.locator("//input[@type='email']");
-    this.subscribeButton = page.locator("//button[@id='subscribe']");
+    this.addToCartVisibleRecommendedItemsFromCarousel = this.recommendedItemCarousel.locator(
+      '.item.active a.add-to-cart:visible',
+    );
+    this.subscriptionField = page.getByPlaceholder('Your email address');
+    this.subscribeButton = page.locator('#subscribe');
     this.scrollUpArrowButton = page.locator("//a[@id='scrollUp']");
     this.successfulSubscribeAlert = page.locator("//div[@class='alert-success alert']");
         

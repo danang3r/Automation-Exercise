@@ -18,11 +18,11 @@ test('Add review on a product', async ({ page }) => {
     await mainPage.productsCategory.click();
     await expect(page).toHaveURL(/\/products/);   
     await productsPage.viewFirstProduct.click();
-    await expect(page.getByText('Write Your Review')).toBeVisible();
+    await expect(page.getByRole('link', { name: 'Write Your Review', exact: true })).toBeVisible();
     await page.getByPlaceholder('Your Name').fill('Some Name');
-    await page.locator("//input[@id='email']").fill('blablamail@gmail.com');
+    await page.locator('#review-form').getByPlaceholder('Email Address', { exact: true }).fill('blablamail@gmail.com');
     await page.getByPlaceholder('Add Review Here!').fill('My Review');
-    await page.locator("//button[@id='button-review']").click();
+    await page.getByRole('button', { name: 'Submit', exact: true }).click();
     await expect(page.getByText('Thank you for your review.')).toBeVisible();
     });
 });

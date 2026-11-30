@@ -18,15 +18,15 @@ export class CartPage {
   constructor(page: Page) {
     this.page = page;
 
-    this.proceedToCheckoutButton = page.getByText('Proceed To Checkout');
+    this.proceedToCheckoutButton = page.getByText('Proceed To Checkout', { exact: true });
     this.product1 = page.locator("#product-1");
     this.product2 = page.locator("#product-2");
     this.randomAddedProduct = page.locator(".cart_product");
     this.product1Quantity = this.product1.locator('.cart_quantity button');
-    this.subscriptionField = page.locator("//input[@id='susbscribe_email']");
+    this.subscriptionField = page.getByPlaceholder('Your email address');
     this.successfulSubscribeAlert = page.locator("//div[@class='alert-success alert']");
-    this.subscribeButton = page.locator("//button[@id='subscribe']");
+    this.subscribeButton = page.locator('#subscribe');
     this.deleteCartQuantity = page.locator(".cart_quantity_delete");
-    this.registerOrLoginCheckoutButton = page.locator("(//a[@href='/login'])[2]");
+    this.registerOrLoginCheckoutButton = page.getByRole('link', { name: /Register \/ Login$/ });
   }
 };

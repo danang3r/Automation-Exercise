@@ -1,4 +1,4 @@
-import { Page, Locator } from '@playwright/test';
+import { Page, Locator, expect } from '@playwright/test';
 import { CreateTestUser, LoginTestUser, ExistingTestUser } from '../utils/userFactory.js';
 
 export class SignupLoginPage {
@@ -34,15 +34,17 @@ export class SignupLoginPage {
         this.page = page;
 
         //Login
-        this.loginEmailField = page.locator("//input[@data-qa='login-email']");
-        this.loginPasswordField = page.locator("//input[@data-qa='login-password']");
-        this.loginButton = page.locator("//button[@data-qa='login-button']");
-        this.logoutLink = page.locator("//a[normalize-space()='Logout']");
+        const loginForm = page.locator('.login-form');
+        this.loginEmailField = loginForm.getByPlaceholder('Email Address');
+        this.loginPasswordField = loginForm.getByPlaceholder('Password');
+        this.loginButton = loginForm.getByRole('button', { name: 'Login', exact: true });
+        this.logoutLink = page.getByRole('link', { name: /Logout$/ });
 
         //Sign Up
-        this.nameInput = page.getByPlaceholder('Name');
-        this.emailInput = page.locator("//input[@data-qa='signup-email']");
-        this.signUpButton = page.getByRole('button', { name: 'Signup'});
+        const signupForm = page.locator('.signup-form');
+        this.nameInput = signupForm.getByPlaceholder('Name');
+        this.emailInput = signupForm.getByPlaceholder('Email Address');
+        this.signUpButton = signupForm.getByRole('button', { name: 'Signup', exact: true });
         this.titleMrRadioButton = page.locator('#id_gender1'); 
         this.titleMrsRadioButton = page.locator('#id_gender2'); 
         this.passwordField = page.locator('#password.form-control');
@@ -61,7 +63,9 @@ export class SignupLoginPage {
     }
 
     async openSignUpLoginPage() {
-    await this.page.goto('/login');
+        const response = await this.page.goto('/login');
+        expect(response?.ok(), 'Signup/login page should return a successful response').toBe(true);
+        await expect(this.loginEmailField).toBeVisible();
   }
 
     async fillRegistrationFields(user: CreateTestUser) {
