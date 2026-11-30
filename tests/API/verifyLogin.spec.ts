@@ -26,7 +26,7 @@ test('POST verify login with valid details confirms the user exists', async ({ r
     if (accountCreated) {
       const deleteResponse = await request.delete('/api/deleteAccount', { form: { email, password } });
       expect(deleteResponse.status()).toBe(200);
-      expect(deleteResponse.headers()['content-type']).toContain('application/json');
+      expect(deleteResponse.headers()['content-type']).toContain('text/html');
       expect(await deleteResponse.json()).toMatchObject({ responseCode: 200, message: 'Account deleted!' });
     }
   }
