@@ -25,7 +25,7 @@ test.describe('Add Product To Cart', () => {
         await mainPage.open();
         await mainPage.firstFeaturedItem.hover();
         await mainPage.firstItemAddToCartBtnFromOverlay.click();
-        await expect(page.getByText('Your product has been added to cart.')).toBeVisible();
+        await expect(mainPage.productAddedMessage).toBeVisible();
         await mainPage.continueShoppingButton.click();
         await mainPage.secondFeaturedItem.hover();
         await mainPage.secondItemAddToCartBtnFromOverlay.click();
@@ -42,7 +42,7 @@ test.describe('Add Product To Cart', () => {
         await mainPage.viewfirstFeaturedItem.click();
         await productPage.quantityField.fill('4');
         await productPage.addToCart.click();
-        await expect(page.getByText('Your product has been added to cart.')).toBeVisible();
+        await expect(mainPage.productAddedMessage).toBeVisible();
         await productPage.viewCart.click();
         await expect(page).toHaveTitle('Automation Exercise - Checkout');
         await expect(cartPage.product1).toBeVisible();
@@ -55,7 +55,7 @@ test.describe('Add Product To Cart', () => {
         await mainPage.viewfirstFeaturedItem.click();
         await productPage.quantityField.fill('4');
         await productPage.addToCart.click();
-        await expect(page.getByText('Your product has been added to cart.')).toBeVisible();
+        await expect(mainPage.productAddedMessage).toBeVisible();
         await productPage.viewCart.click();
         await expect(page).toHaveTitle('Automation Exercise - Checkout');
         await expect(cartPage.product1).toBeVisible();

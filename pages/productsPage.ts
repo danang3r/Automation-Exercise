@@ -16,8 +16,8 @@ export class ProductsPage {
     this.specialOfferLogo = page.locator("//img[@id='sale_image']");
     this.searchProductField = page.getByPlaceholder('Search Product');
     this.searchSubmitButton = page.locator("//button[@id='submit_search']");
-    this.searchedProductsHeader = page.locator("//h2[@class='title text-center']");
-    this.viewFirstProduct = page.locator("//a[@href='/product_details/1']");
+    this.searchedProductsHeader = page.getByRole('heading', { name: 'Searched Products', exact: true });
+    this.viewFirstProduct = page.getByRole('link', { name: /View Product$/ }).first();
     this.allProductsList = page.locator("//div[@class='features_items']");
   }
 }

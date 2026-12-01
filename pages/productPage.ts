@@ -17,9 +17,11 @@ export class ProductPage {
     this.page = page;
 
     this.quantityField = page.locator("//input[@name='quantity']");
-    this.addToCart = page.locator("//button[@class='btn btn-default cart']");
-    this.viewCart = page.locator("(//a[@href='/view_cart'])[2]");
-    this.continueShopping = page.getByText('Continue Shopping');
+    this.addToCart = page.getByRole('button', { name: /Add to cart$/ });
+    this.viewCart = page.locator('#cartModal').getByRole('link', { name: 'View Cart', exact: true });
+    this.continueShopping = page
+      .locator('#cartModal')
+      .getByRole('button', { name: 'Continue Shopping', exact: true });
     this.productName = page.locator("//div[@class='product-information']/h2");
     this.category = page.locator("(//div[@class='product-information']/p)[1]");
     this.price = page.locator("//div[@class='product-information']/span/span");

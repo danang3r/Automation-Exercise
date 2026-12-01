@@ -16,11 +16,11 @@ export class ContactUsPage {
     this.page = page;
 
     this.nameField = page.getByPlaceholder("Name");
-    this.emailField = page.locator("//input[@data-qa='email']");
+    this.emailField = page.locator('#contact-us-form').getByPlaceholder('Email', { exact: true });
     this.subjectField = page.getByPlaceholder("Subject");
     this.msgField = page.getByPlaceholder("Your Message Here");
     this.selectFileButton = page.locator("//input[@type='file']");
-    this.submitButton = page.locator("//input[@type='submit']");  
+    this.submitButton = page.getByRole('button', { name: 'Submit', exact: true });
     this.successContactUsMessage = page.locator("//div[@class='status alert alert-success']");  
   }
 

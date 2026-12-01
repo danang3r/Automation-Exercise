@@ -17,6 +17,7 @@ test.describe('Add To Cart From Recommended Items', () => {
         await mainPage.recommendedItemCarousel.scrollIntoViewIfNeeded();
         await mainPage.recommendedItemCarouselVisible();
         await mainPage.addToCartVisibleRecommendedItemsFromCarousel.first().click();
+        await expect(mainPage.productAddedMessage).toBeVisible();
         await mainPage.viewCartButtonModalWindow.click();
         await expect(mainPage.page).toHaveURL(/.*view_cart/);
         await expect(cartPage.randomAddedProduct).toBeVisible();

@@ -15,7 +15,7 @@ test.describe('Login Tests', () => {
     await loginPage.openSignUpLoginPage();
     await loginPage.enterLoginValidCredentials(validUser);
     await loginPage.clickLoginButton();
-    await expect(page.locator("//a[normalize-space()='Logout']")).toBeVisible();
+    await expect(loginPage.logoutLink).toBeVisible();
   });
 
 
@@ -46,9 +46,9 @@ test.describe('Login Tests', () => {
     await loginPage.openSignUpLoginPage();
     await loginPage.enterLoginValidCredentials(validUser);
     await loginPage.clickLoginButton();
-    await expect(page.locator("//a[normalize-space()='Logout']")).toBeVisible();
-    await page.locator("//a[normalize-space()='Logout']").click();
-    await expect(page.locator("//button[@data-qa='login-button']")).toBeVisible();
+    await expect(loginPage.logoutLink).toBeVisible();
+    await loginPage.logoutLink.click();
+    await expect(page.getByRole('link', { name: /Signup \/ Login$/ })).toBeVisible();
   });
 });
 
