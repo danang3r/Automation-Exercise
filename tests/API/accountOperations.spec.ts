@@ -37,10 +37,37 @@ async function deleteAccount(request: APIRequestContext, email: string) {
   expect(await response.json()).toMatchObject({ responseCode: 200, message: 'Account deleted!' });
 }
 
+async function cleanupAccount(request: APIRequestContext, email: string) {
+  const response = await request.delete('/api/deleteAccount', { form: { email, password } });
+  expect(response.status()).toBe(200);
+
+  const body = await response.json();
+  expect([200, 404]).toContain(body.responseCode);
+}
+
 test('DELETE user account deletes an existing account', async ({ request }) => {
   const email = `qa-${randomUUID()}@example.com`;
-  await createAccount(request, email);
-  await deleteAccount(request, email);
+  let testFailed = false;
+  let deletionCompleted = false;
+
+  try {
+    await createAccount(request, email);
+    await deleteAccount(request, email);
+    deletionCompleted = true;
+  } catch (error) {
+    testFailed = true;
+    throw error;
+  } finally {
+    if (!deletionCompleted) {
+      try {
+        await cleanupAccount(request, email);
+      } catch (cleanupError) {
+        if (!testFailed) {
+          throw cleanupError;
+        }
+      }
+    }
+  }
 });
 
 test('PUT update user account updates an existing account', async ({ request }) => {
